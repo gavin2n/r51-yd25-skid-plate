@@ -72,7 +72,18 @@ Every DXF file and 2D blueprint uses a single strictly right-handed **TOP-VIEW (
 
 ---
 
-## 6. Audited 1:1 AutoCAD R12 DXF Cut Files (Millimeters)
+## 6. Station-by-Station Mounting Architecture (100% Bolt-On — UK MOT Safe)
+
+1. **Station 1 — Front Nose (Bull Bar Cradle or Chassis Rails):** Route primary frontal impact loads into the steel winch-bar lower cradle using `2× 60 × 160 × 6 mm` L-brackets (`M10`/`M12` Gr 8.8 + Nylocs), **OR** directly into the front chassis rails (`M12 × 1.25 × 50–60 mm` fine pitch: LH rail has 2× OEM tow-hook captive nuts; RH rail often has unthreaded bottom holes requiring the welded `140 × 32 × 6 mm` capture nut-plate fished in on a tacked wire handle). Use the thin `1.5 mm` OEM `460 mm` radiator tabs only as secondary alignment/rattle stops (`18–20 Nm` max).
+2. **Station 2 — `XM1` (Shingle Overlap + Keyhole Solo Drop):** Plate 1 sits **below** (ground side) with `2×` open-rear `12 × 12` U-guards; Plate 2's front tongue tucks **above** Plate 1 via open-ended keyhole slots (`Ø20 mm` rear entry → `12 mm` lock slot) so Plate 2 slides out solo without dropping Plate 1. Hand-torque `M8 × 1.25 × 30` Gr 8.8 + `Ø25 × 3` washers to **`18–20 Nm` max** with anti-seize (no impact guns; if an OEM nut is stripped, fit a splined steel `M10` Rivnut or `M10` nut-on-a-stick).
+3. **Station 3 — `XM2` (`40 × 40 × 4` SHS Direct-Bearing Drop Beam):** Before closing the SHS ends, weld `3× M10` nuts onto a `520 × 30 × 6 mm` internal nut-strip, align with 3 bottom `Ø12 mm` holes (`-230, 0, +230 mm`), and plug-weld from underneath (**keep top face 100% solid**). Clamp the SHS flush against `XM2`'s underside via **Variant 1** (`2× 6 mm` gusseted L-brackets onto `XM2`'s 4 reversed chassis-end bolts — zero drilling!) or **Variant 2** (vertical `M10 × 135 mm` thru-bolts with flush `20 × 3.0 mm` [`14 mm` ID] internal crush sleeves in both `XM2` and SHS). Hang Plate 2 below (`3×` U-guards) + Plate 3 keyhole tongue above with `3× M10 × 35` (`36–40 Nm` lubricated).
+4. **Station 4 — `XM3` (`FS6R31A` Gearbox Crossmember):** Bolt Plate 3 to the flat outboard shoulders (`±220 mm`) outside the recessed central gearbox mount using `2× M10 × 35–40 mm` Gr 8.8 + `Ø30 × 3` spreaders + Nylocs (`36–40 Nm`, `2×` U-guards). If your bolt spot hits a closed double-skin box section, insert a flush `20 × 3.0 mm` crush sleeve + `M10 × 95 mm` bolt.
+5. **Station 5 — Rear `TX15A` Tail Hanger Straps:** Bolt `2× 40 × 220 × 6 mm` Z-bent hanger straps from Plate 3's rear `±190 mm` `M10` holes up to existing factory holes in the LH & RH chassis rails behind `XM3` using an `M10` nut-on-a-stick (`36–40 Nm`), keeping clear of LH fuel/brake lines and `≥ 25 mm` from the RH exhaust/DPF.
+6. **One-Man Fitting Tip:** Balance each plate on a block of timber atop a trolley jack to lift straight into the keyhole slots solo.
+
+---
+
+## 7. Audited 1:1 AutoCAD R12 DXF Cut Files (Millimeters)
 
 All files are strictly valid `AC1009` (R12) with explicit `LTYPE` (`CONTINUOUS`, `DASHED`, `CENTER`) and `LAYER` tables, closed `POLYLINE` contours/slots, and right-handed TOP-VIEW coordinates:
 
