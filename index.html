@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nissan Pathfinder R51 (2005–2009 Spanish VSK, YD25 RHD) — 3-Piece DIY Skid Plate Blueprint</title>
+  <meta name="description" content="Rev 2.0 adversarial-audited 3-piece zero-press-brake DIY mild steel skid plate design, 3D assembly viewer, 1:1 AutoCAD R12 DXF cut files, and UK 2000x1000 sheet nesting for a 2005–2009 Spanish-built RHD Nissan Pathfinder R51 2.5 YD25DDTi." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --fg: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #dbeafe;
+      --secondary-fg: #1e3a8a;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --surface: #1e293b;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --card-border: #1f2937;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --secondary: #1e3a5f;
+      --secondary-fg: #bfdbfe;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #3b82f6;
+      --chart-2: #10b981;
+      --chart-3: #f59e0b;
+      --chart-4: #a855f7;
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+    .subcard { background: var(--surface); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .between { justify-content: space-between; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--muted); }
+    .badge.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .badge.success { border-color: var(--success); color: var(--success); }
+    .badge.warn { border-color: var(--warning); color: var(--warning); }
+    h1 { margin: 0; font-size: 1.45rem; line-height: 1.25; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 10px 0; font-size: 0.95rem; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid var(--card-border); }
+    h3 { margin: 0 0 6px 0; font-size: 0.88rem; font-weight: 700; }
+    p { margin: 4px 0; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, minmax(84px, 1fr)); gap: 8px; }
+    .kpi { background: var(--surface); border: 1px solid var(--card-border); border-radius: 8px; padding: 8px 10px; text-align: center; }
+    .kpi-val { font-size: 1rem; font-weight: 700; }
+
+    /* Navigation Tabs */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+    .btn {
+      font: inherit; font-size: 13px; font-weight: 600;
+      padding: 8px 13px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--card); color: var(--fg);
+      cursor: pointer; transition: opacity 0.15s, border-color 0.15s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn.primary:hover { opacity: 0.92; }
+    .btn.sm { font-size: 12px; padding: 5px 10px; }
+    .tab-btn[aria-selected="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .subtab-btn[aria-selected="true"] { background: var(--secondary); color: var(--secondary-fg); border-color: var(--primary); }
+    .hidden { display: none !important; }
+
+    /* Responsive Grids */
+    .grid-12 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .grid-12 { grid-template-columns: repeat(12, 1fr); }
+      .col-8 { grid-column: span 8; }
+      .col-7 { grid-column: span 7; }
+      .col-6 { grid-column: span 6; }
+      .col-5 { grid-column: span 5; }
+      .col-4 { grid-column: span 4; }
+    }
+
+    /* Controls */
+    input[type="number"], select {
+      width: 100%; padding: 7px 9px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+      font-size: 12px; font-family: inherit;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; }
+
+    /* 3D Canvas */
+    .canvas-wrap { position: relative; width: 100%; height: 420px; background: var(--surface); }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    .canvas-overlay {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      pointer-events: none; font-size: 12px;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid var(--card-border); border-radius: 8px; padding: 6px 10px;
+    }
+
+    /* Blueprints & Tables */
+    .svg-box { width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--card-border); border-radius: 8px; padding: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); }
+    .alert { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); font-size: 12px; }
+    .alert.ok { border-color: var(--success); color: var(--success); }
+    .alert.warn { border-color: var(--warning); color: var(--warning); }
+    .alert.err { border-color: var(--error); color: var(--error); }
+    .check-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px; border-radius: 6px; cursor: pointer; }
+    .check-row:hover { background: var(--surface); }
+    .check-row input:checked + span { text-decoration: line-through; opacity: 0.6; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .swatch { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 5px; }
+    details summary { cursor: pointer; font-weight: 700; font-size: 13px; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 0 24px; }
+
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 18px; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; border-color: #999; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header class="card">
+      <div class="row between" style="align-items:flex-start;">
+        <div style="flex:1; min-width:260px;">
+          <div class="badges">
+            <span class="badge primary">REV 2.0 AUDITED</span>
+            <span class="badge">R51 Spanish VSK • 2005–2009</span>
+            <span class="badge">YD25DDTi • UK RHD • 6MT FS6R31A</span>
+            <span class="badge warn">Diff Drop + Winch Bull Bar</span>
+            <span class="badge success">Zero Press Brake</span>
+          </div>
+          <h1>3-Piece DIY Skid Plate System — Fabrication Blueprint</h1>
+          <p class="muted text-xs">
+            Exact 3D-developed kerf-bend &amp; MIG-welded design • Nests on one UK 2000 × 1000 × 4 mm S275JR sheet • Top-view right-handed DXFs • Open-rear U-channel bolt guards
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end;">
+          <div class="row no-print" style="gap:6px;">
+            <button id="btnTheme" class="btn sm" type="button" title="Switch light / dark theme">☀/☾ Theme</button>
+            <button id="btnPrint" class="btn sm" type="button" onclick="window.print()">🖨 Print A4</button>
+            <a class="btn sm" href="./FABRICATION_GUIDE.md">📄 Full Spec (MD)</a>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <div class="text-xs muted">True Kit Mass</div>
+              <div id="hdr-weight" class="kpi-val mono">47.0 kg</div>
+            </div>
+            <div class="kpi">
+              <div class="text-xs muted">R180A Gap</div>
+              <div id="hdr-gap" class="kpi-val mono" style="color:var(--success)">26 mm</div>
+            </div>
+            <div class="kpi">
+              <div class="text-xs muted">Sheet Nest</div>
+              <div class="kpi-val mono">1924 mm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TABS -->
+    <nav class="tabs no-print" role="tablist" aria-label="Blueprint sections">
+      <button class="btn tab-btn" role="tab" aria-selected="true" aria-controls="tab-view3d" data-tab="view3d">1. 3D Assembly &amp; Clearance</button>
+      <button class="btn tab-btn" role="tab" aria-selected="false" aria-controls="tab-blueprints" data-tab="blueprints">2. 2D Cut Drawings &amp; DXFs</button>
+      <button class="btn tab-btn" role="tab" aria-selected="false" aria-controls="tab-calculator" data-tab="calculator">3. Tape-Measure Fitment Calc</button>
+      <button class="btn tab-btn" role="tab" aria-selected="false" aria-controls="tab-manual" data-tab="manual">4. DIY Build, BOM &amp; Welding</button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: 3D INTERACTIVE ASSEMBLY VIEWER                               -->
+    <!-- =================================================================== -->
+    <section id="tab-view3d" class="tab-panel" role="tabpanel">
+      <div class="grid-12">
+        <div class="col-8 card" style="padding:0; overflow:hidden;">
+          <div class="row between" style="padding:10px 14px; border-bottom:1px solid var(--card-border);">
+            <span style="font-weight:700; font-size:13px;">Interactive 3D Underbody Assembly <span class="muted text-xs" style="font-weight:400;">(drag to orbit • scroll to zoom)</span></span>
+            <div class="row no-print" style="gap:5px;">
+              <button class="btn sm cam-btn" data-cam="iso">Iso</button>
+              <button class="btn sm cam-btn" data-cam="side">Side Profile</button>
+              <button class="btn sm cam-btn" data-cam="under">Belly Up</button>
+              <button class="btn sm cam-btn" data-cam="diff">R180A Diff Drop</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="canvas3d"></canvas>
+            <div class="canvas-overlay">
+              <strong style="color:var(--primary)">← FRONT (NOSE)</strong>
+              <span class="muted"> | </span>
+              <span>UK RHD: <strong>LH (Nearside)</strong> = R180A Diff, Front Prop, Oil Filter • <strong>RH (Offside)</strong> = Steering Rack, Exhaust/DPF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-4" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card" style="display:flex; flex-direction:column; gap:12px;">
+            <h2>Configuration &amp; Clearances</h2>
+            <div>
+              <div class="row between text-xs">
+                <label for="explodeSlider" style="font-weight:600;">Exploded View</label>
+                <span id="explodeVal" class="mono muted">12%</span>
+              </div>
+              <input id="explodeSlider" type="range" min="0" max="100" value="12" />
+            </div>
+
+            <label class="field">
+              <span>Front Diff Drop Fitted</span>
+              <select id="diffDropSelect">
+                <option value="0">0 mm — Stock diff (flat Plate 2, no drop beam)</option>
+                <option value="20">20 mm Diff Drop (40×40×4 SHS XM2 beam)</option>
+                <option value="25" selected>25 mm Diff Drop (40×40×4 SHS XM2 beam — typical)</option>
+                <option value="30">30 mm Diff Drop (40×40×4 SHS XM2 beam)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Steel Gauge (S275JR / DD11)</span>
+              <select id="steelSelect">
+                <option value="4" selected>4 mm Full Kit — Heavy Rock / Wales &amp; Peaks</option>
+                <option value="3">3 mm Full Kit + Spine Ribs — Touring / Light Nose</option>
+                <option value="hybrid">Hybrid: 4 mm Plate 2 + 3 mm Plates 1 &amp; 3</option>
+              </select>
+            </label>
+
+            <div style="display:flex; flex-direction:column; gap:6px; padding-top:6px; border-top:1px solid var(--card-border);" class="text-xs">
+              <label class="row" style="gap:7px; cursor:pointer;"><input id="chkDrivetrain" type="checkbox" checked /><span>Drivetrain (R180A, YD25, FS6R31A, TX15A, Exhaust)</span></label>
+              <label class="row" style="gap:7px; cursor:pointer;"><input id="chkCrossmembers" type="checkbox" checked /><span>Chassis Rails, XM1–XM3 &amp; 40×40×4 XM2 Beam</span></label>
+              <label class="row" style="gap:7px; cursor:pointer;"><input id="chkRibs" type="checkbox" checked /><span>Outboard Top-Face Spine Ribs &amp; Backing Straps</span></label>
+              <label class="row" style="gap:7px; cursor:pointer;"><input id="chkXray" type="checkbox" /><span>X-Ray Translucent Plates (inspect diff/rib gaps)</span></label>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+            <h2>3-Piece Shingle Architecture</h2>
+            <div class="subcard text-xs">
+              <div class="row between"><strong style="color:var(--chart-1)">Plate 1 — Front / Radiator</strong><span id="w-p1" class="mono">9.9 kg</span></div>
+              <p class="muted">0° flat front flange (for winch-bar L-brackets / 460 mm mounts), 25° ramp, exact 430.0 mm 3D bolt pitch, ends 10 mm clear of Plate 2 drop bend.</p>
+            </div>
+            <div class="subcard text-xs">
+              <div class="row between"><strong style="color:var(--chart-2)">Plate 2 — Sump &amp; Dropped R180A</strong><span id="w-p2" class="mono">13.1 kg</span></div>
+              <p class="muted">XM1 keyhole slots (independent drop!), immediate 30° step reaches full -40 mm belly BEFORE R180A diff, outboard 25×8 ribs, 2× 60×6 top backing straps.</p>
+            </div>
+            <div class="subcard text-xs">
+              <div class="row between"><strong style="color:var(--chart-3)">Plate 3 — FS6R31A &amp; TX15A</strong><span id="w-p3" class="mono">16.1 kg</span></div>
+              <p class="muted">Exact 6.0° rise from -40 mm XM2 beam back to XM3, outboard 40×6 ribs + 90° upturned tail rails + rear frame hanger straps, 25° upturned rear ski lip.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: 2D CUT DRAWINGS, SHEET NESTING & DIRECT DXF DOWNLOADS        -->
+    <!-- =================================================================== -->
+    <section id="tab-blueprints" class="tab-panel hidden">
+      <div class="card" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="row between" style="border-bottom:1px solid var(--card-border); padding-bottom:10px;">
+          <div class="row" style="gap:6px;">
+            <button class="btn sm subtab-btn" aria-selected="true" data-sheet="p1">Plate 1: Front/Rad</button>
+            <button class="btn sm subtab-btn" aria-selected="false" data-sheet="p2">Plate 2: Sump/Diff</button>
+            <button class="btn sm subtab-btn" aria-selected="false" data-sheet="p3">Plate 3: 6MT/TX15A</button>
+            <button class="btn sm subtab-btn" aria-selected="false" data-sheet="brackets">XM2 Beam &amp; Brackets</button>
+            <button class="btn sm subtab-btn" aria-selected="false" data-sheet="nest">UK 2000×1000 Nest</button>
+          </div>
+          <a id="btnDownloadDxf" class="btn sm primary" href="./dxf/plate1_front_radiator.dxf" download>↓ Download Audited R12 DXF (mm)</a>
+        </div>
+
+        <div class="legend">
+          <span><span class="swatch" style="border-top:2.5px solid var(--fg)"></span>Outer Cut (chamfered 8 mm)</span>
+          <span><span class="swatch" style="border-top:2.5px dashed var(--error)"></span>[UP] Bend UP — Score TOP (Chassis) Face</span>
+          <span><span class="swatch" style="border-top:2.5px dotted var(--warning)"></span>[DOWN] Bend DOWN — V-Prep / Cold-Form</span>
+          <span><span class="swatch" style="border-top:4px solid var(--chart-4)"></span>Weld Top-Face Rib / Backing Strap</span>
+          <span><span class="swatch" style="border-top:2.5px solid var(--success)"></span>Longitudinal Slot / Service Port</span>
+        </div>
+
+        <div id="svgContainer" class="svg-box"></div>
+        <div id="sheetNotes" class="grid-3 text-xs"></div>
+
+        <!-- Direct DXF Pack Links -->
+        <div class="subcard">
+          <h3>All 5 Audited AutoCAD R12 DXF Files (Right-Handed TOP-VIEW, Millimeters)</h3>
+          <div class="row text-xs" style="gap:8px; margin-top:6px;">
+            <a class="btn sm" href="./dxf/plate1_front_radiator.dxf" download>↓ plate1_front_radiator.dxf</a>
+            <a class="btn sm" href="./dxf/plate2_sump_diffdrop.dxf" download>↓ plate2_sump_diffdrop.dxf</a>
+            <a class="btn sm" href="./dxf/plate3_gearbox_tcase.dxf" download>↓ plate3_gearbox_tcase.dxf</a>
+            <a class="btn sm" href="./dxf/brackets_ribs_hatch.dxf" download>↓ brackets_ribs_hatch.dxf</a>
+            <a class="btn sm" href="./dxf/sheet_nesting_2000x1000.dxf" download>↓ sheet_nesting_2000x1000.dxf</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: TAPE-MEASURE FITMENT CALCULATOR                              -->
+    <!-- =================================================================== -->
+    <section id="tab-calculator" class="tab-panel hidden">
+      <div class="grid-12">
+        <div class="col-5 card" style="display:flex; flex-direction:column; gap:12px;">
+          <h2>Enter Measured R51 Spans (mm)</h2>
+          <p class="text-xs muted">Crawl under your truck after removing the 1.5 mm OEM tin plates and verify every span before cutting 4 mm steel. Formulas use true 3D cosine/hypot flat development:</p>
+          <div class="grid-2">
+            <label class="field">Front Bolt Pitch (C-C)<input id="in-frontPitch" type="number" value="460" min="400" max="550" /></label>
+            <label class="field">Front Rise Above XM1 (ΔZ)<input id="in-frontZ" type="number" value="95" min="50" max="140" /></label>
+            <label class="field">Front Bolts → XM1 (L1)<input id="in-L1" type="number" value="430" min="360" max="520" /></label>
+            <label class="field">XM1 → XM2 Span (L2)<input id="in-L2" type="number" value="540" min="480" max="620" /></label>
+            <label class="field">XM2 → XM3 Span (L3)<input id="in-L3" type="number" value="470" min="400" max="560" /></label>
+            <label class="field">Diff Drop Spacer (mm)<input id="in-diffDrop" type="number" value="25" min="0" max="40" /></label>
+            <label class="field">XM2 Box Height (mm)<input id="in-xm2Depth" type="number" value="65" min="40" max="100" /></label>
+            <label class="field">TX15A Tail Aft of XM3<input id="in-tail" type="number" value="265" min="180" max="310" /></label>
+          </div>
+          <label class="field">Plate Thickness
+            <select id="in-thk"><option value="3">3.0 mm S275JR</option><option value="4" selected>4.0 mm S275JR</option></select>
+          </label>
+          <button id="btnResetCalc" class="btn sm" type="button">Reset to Spanish 2005–2009 R51 Baseline</button>
+        </div>
+
+        <div class="col-7 card" style="display:flex; flex-direction:column; gap:12px;">
+          <h2>3D-Developed Cut Lengths, Bend Angles &amp; Hardware</h2>
+          <div id="calcOutput" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: DIY BUILD PLAN, BOM, WELDING & ADVERSARIAL LOG               -->
+    <!-- =================================================================== -->
+    <section id="tab-manual" class="tab-panel hidden">
+      <div class="grid-12">
+        <div class="col-6 card">
+          <h2>UK Steel Stockholder &amp; Fastener BOM (Rev 2.0)</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Specification</th><th>Qty / Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Main Sheet</strong></td><td class="mono">2000 × 1000 × 4 mm S275JR (or DD11)</td><td>1 sheet (ask stockholder to guillotine 3 blanks: 515×660, 620×660, 780×650 + 280 mm spare strip)</td></tr>
+                <tr><td><strong>Plate 1 Ribs</strong></td><td class="mono">30 × 6 mm Mild Flat Bar</td><td>1.0 m (2× ramp + 2× belly, welded on edge TOP face)</td></tr>
+                <tr><td><strong>Plate 2 Ribs</strong></td><td class="mono">25 × 8 mm Mild Flat Bar</td><td>1.0 m (outboard at ±235 mm — zero diff/sump collision)</td></tr>
+                <tr><td><strong>Plate 3 Ribs</strong></td><td class="mono">40 × 6 mm Mild Flat Bar</td><td>1.5 m (outboard at -255/+145 mm, 6° pie-cut at XM3)</td></tr>
+                <tr><td><strong>Heavy Brackets</strong></td><td class="mono">60 × 6 mm &amp; 120 × 6 mm Flat Bar</td><td>1.5 m (Bull-bar L-brackets, XM2 L-brackets + gussets, P2 B1 top straps, rear TX15A hanger straps)</td></tr>
+                <tr><td><strong>XM2 Drop Beam</strong></td><td class="mono">40 × 40 × 4 mm SHS (S355J2H)</td><td>0.65 m (seats FLUSH under XM2 in direct bearing; ZERO top-flange holes!)</td></tr>
+                <tr><td><strong>Open U-Guards</strong></td><td class="mono">12 × 12 mm Square Solid Bar</td><td>1.2 m → 7× open-rear horseshoe ramps (XM1×2, XM2×3, XM3×2; mud flushes out!)</td></tr>
+                <tr><td><strong>Crush Sleeves</strong></td><td class="mono">20 × 3.0 mm ERW/CDS Tube (14 mm ID)</td><td>0.5 m (cut FLUSH to exact XM2/XM3 box height; M10 slides cleanly past weld seam!)</td></tr>
+                <tr><td><strong>Front / XM1 Bolts</strong></td><td class="mono">M8 × 1.25 × 30 mm Gr 8.8 + Ø25×3 washers</td><td>4× (18–20 Nm with anti-seize! OEM captive nuts strip if dry-torqued to 25+ Nm)</td></tr>
+                <tr><td><strong>XM2 / XM3 Bolts</strong></td><td class="mono">M10 × 1.5 × 35 mm Gr 8.8 + Ø30×3 washers + 3× M10 weld nuts</td><td>5× (36–40 Nm lubricated; add 2 mm washer stack so tip clears 40×40 SHS ceiling). If thru-bolting XM2: M10×135 mm + Nyloc</td></tr>
+                <tr><td><strong>Rail / Bull Bar</strong></td><td class="mono">M12 × 1.25 × 50–60 mm Gr 8.8 + 2× M12×1.25 weld nuts</td><td>4× fine pitch (primary front rock load goes to chassis rails / winch bar cradle — NOT 1.5 mm rad support!)</td></tr>
+                <tr><td><strong>Drain / Hatch</strong></td><td class="mono">Fumoto F103N (M12×1.25) OR 2× M8×16 Gr 8.8 hex</td><td>Ø55 port + quick-drain valve (recommended), OR recessed 106×106 flush M8+hook hatch</td></tr>
+                <tr><td><strong>Consumables</strong></td><td>15–20× 1.0/1.6 mm INOX cut discs, 60-grit flaps, 0.8 mm SG2 MIG wire, 2K Zinc-Epoxy Primer + Satin Chassis Black</td><td>Skip powder coat (chips &amp; creeps under UK winter road salt)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="col-6" style="display:flex; flex-direction:column; gap:14px;">
+          <div class="card">
+            <h2>Zero-Press-Brake Kerf-Bend &amp; Welding Rules (Rev 2.0)</h2>
+            <ol style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:7px;" class="text-xs muted">
+              <li><strong style="color:var(--fg)">Correct Kerf Width for 4 mm Steel:</strong> A single 1.6 mm cut closes at 22.6°! For <strong>25°–35°</strong> bends, widen the stitch-slots (40 mm cut / 12 mm bridge tab) to <strong>2.5–3.0 mm</strong> (double pass or 2.5 mm disc); for <strong>90°</strong> Plate 3 tail rails use a <strong>3.5 mm V-groove</strong>. For shallow <strong>6°</strong> bends on Plate 3, cold-form over a bench edge (do NOT cut an unweldable hairline slit).</li>
+              <li><strong style="color:var(--fg)">Plate 2 30° Downward Bend (Safety-Critical):</strong> Grind a clean <strong>60° V-prep</strong> along B1 (`Y=-35`), fold 30° down, MIG weld <strong>BOTH sides</strong> (root pass on top + cap pass on bottom, ground smooth on bottom), then weld the <strong>2× 60×6 mm top backing straps</strong> across B1 at `X=±185 mm`.</li>
+              <li><strong style="color:var(--fg)">XM2 40×40×4 SHS Drop Beam:</strong> Seat it <strong>flush in direct bearing</strong> against XM2 underside so rock loads pass straight into Nissan's crossmember. Weld M10 nuts to an internal nut-strip <em>before</em> capping the ends — <strong>NEVER drill Ø25 mm holes in the top compression flange!</strong></li>
+              <li><strong style="color:var(--fg)">Anti-Warp MIG Backstep:</strong> Tack every 60 mm, then weld 50 mm staggered alternating runs (centre → LH → RH) at 150–170 A, cooling between passes.</li>
+              <li><strong style="color:var(--fg)">Keyhole Slots = Independent Drop:</strong> Cut open-ended keyhole slots at Plate 2 front (XM1) and Plate 3 front (XM2) so Plate 2 can be dropped solo for sump/diff service without dropping Plate 1 or 3.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="row between" style="border-bottom:1px solid var(--card-border); padding-bottom:8px; margin-bottom:8px;">
+              <h2 style="border:none; padding:0; margin:0;">Workshop Verification Checklist</h2>
+              <span id="chkProgress" class="mono text-xs" style="color:var(--primary); font-weight:700;">0 / 12</span>
+            </div>
+            <div id="checklist" class="text-xs"></div>
+          </div>
+
+          <details class="card">
+            <summary>Rev 2.0 Adversarial Engineering Audit Fixes (15 Critical + 13 Major Resolved)</summary>
+            <ul style="margin:8px 0 0 0; padding-left:18px; display:flex; flex-direction:column; gap:5px;" class="text-xs muted">
+              <li><strong>C1 Mirror Flip Fixed:</strong> Unified strictly right-handed TOP-VIEW (`+Y` nose, `-X` LH Pass, `+X` RH Driver) + pure `det=+1` 90° CCW sheet nesting across all 5 DXFs &amp; SVGs.</li>
+              <li><strong>C2 3D Chord Pitch Fixed:</strong> Plate 1 re-developed from 3D coordinates (`429.92 / 430.00 mm` exact) with horizontal `0°` front pad &amp; longitudinal slots.</li>
+              <li><strong>C3/C4 Clearances Fixed:</strong> Plate 1 ends 10 mm clear of Plate 2's bend; Plate 2 drops 40 mm at 30° reaching full depth at `S=534.3 mm` (ahead of `R180A` diff at `545 mm` → 26 mm gap).</li>
+              <li><strong>C5/C6 Rib Collisions Fixed:</strong> Moved Plate 2 ribs outboard (`±235 mm`, 25×8) &amp; Plate 3 ribs outboard (`-255/+145 mm`, 40×6); verified ≥15 mm weld margin to every vent &amp; drain hole.</li>
+              <li><strong>C7 Bend Intersections Fixed:</strong> Every side wing terminates 15–17 mm clear of every transverse bend line; every transverse bend spans edge-to-edge.</li>
+              <li><strong>C8/C9 Hardware Traps Fixed:</strong> Replaced closed CHS pipe collars with 7× open-rear `12×12` solid-bar U-guards; replaced M6 CSK protruding hatch with Ø55 port + optional recessed M8+hook flush hatch.</li>
+              <li><strong>C10/C11/C12 Structural Upgrades:</strong> Upgraded XM2 drop beam to `40×40×4` SHS in direct bearing (zero top holes + 6 mm gusseted L-brackets), added 90° tail rails + rear hanger straps for TX15A, added 60×6 B1 backing straps &amp; 2.5–3.5 mm kerf specs.</li>
+              <li><strong>C13/C14/C15 Deployment &amp; DXF Fixes:</strong> Zero external CDN dependencies, full light/dark CSS tokens, verified static R12 (`AC1009`) DXFs with full `LTYPE`/`LAYER` tables &amp; closed polylines.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      2005–2009 Nissan Pathfinder R51 (Spanish VSK) YD25 RHD — Rev 2.0 DIY Skid Plate Blueprint • Always verify on-vehicle clearances with a cardboard mock-up before cutting steel.
+    </footer>
+  </div>
+
+<script>
+const GEOM = {
+  "areas": {
+    "p1": 0.2816,
+    "p2": 0.3639,
+    "p3": 0.4385
+  },
+  "ribs_kg": {
+    "p1": 1.02,
+    "p2": 1.69,
+    "p3": 2.34
+  },
+  "p1": {
+    "pts": [
+      [
+        -285.0,
+        17.0
+      ],
+      [
+        -277.0,
+        25.0
+      ],
+      [
+        277.0,
+        25.0
+      ],
+      [
+        285.0,
+        17.0
+      ],
+      [
+        285.0,
+        -247.0
+      ],
+      [
+        292.4,
+        -258.2
+      ],
+      [
+        312.6,
+        -266.8
+      ],
+      [
+        320.0,
+        -278.0
+      ],
+      [
+        320.0,
+        -417.0
+      ],
+      [
+        312.5,
+        -427.8
+      ],
+      [
+        292.5,
+        -435.2
+      ],
+      [
+        285.0,
+        -446.0
+      ],
+      [
+        285.0,
+        -468.0
+      ],
+      [
+        277.0,
+        -476.0
+      ],
+      [
+        -277.0,
+        -476.0
+      ],
+      [
+        -285.0,
+        -468.0
+      ],
+      [
+        -285.0,
+        -446.0
+      ],
+      [
+        -292.5,
+        -435.2
+      ],
+      [
+        -312.5,
+        -427.8
+      ],
+      [
+        -320.0,
+        -417.0
+      ],
+      [
+        -320.0,
+        -278.0
+      ],
+      [
+        -312.6,
+        -266.8
+      ],
+      [
+        -292.4,
+        -258.2
+      ],
+      [
+        -285.0,
+        -247.0
+      ]
+    ],
+    "bends": [
+      [
+        -285,
+        -30,
+        285,
+        -30,
+        "BEND_UP_TOP",
+        "25\u00b0 UP (2.5mm kerf TOP \u2014 0\u00b0 flat front pad)"
+      ],
+      [
+        -285,
+        -255,
+        285,
+        -255,
+        "BEND_UP_TOP",
+        "25\u00b0 UP (2.5mm kerf TOP \u2014 ramp to belly)"
+      ],
+      [
+        -285,
+        -270,
+        -285,
+        -425,
+        "BEND_UP_TOP",
+        "35\u00b0 UP LH Wing (clear of B2)"
+      ],
+      [
+        285,
+        -270,
+        285,
+        -425,
+        "BEND_UP_TOP",
+        "35\u00b0 UP RH Wing (clear of B2)"
+      ]
+    ],
+    "ribs": [
+      [
+        -100,
+        -45,
+        -100,
+        -245
+      ],
+      [
+        100,
+        -45,
+        100,
+        -245
+      ],
+      [
+        -100,
+        -265,
+        -100,
+        -425
+      ],
+      [
+        100,
+        -265,
+        100,
+        -425
+      ]
+    ],
+    "slots": [
+      [
+        -230,
+        0,
+        24,
+        11,
+        false,
+        "460mm M8/10"
+      ],
+      [
+        230,
+        0,
+        24,
+        11,
+        false,
+        "460mm M8/10"
+      ],
+      [
+        -240,
+        -451,
+        28,
+        12,
+        false,
+        "XM1"
+      ],
+      [
+        240,
+        -451,
+        28,
+        12,
+        false,
+        "XM1"
+      ],
+      [
+        0,
+        -110,
+        90,
+        22,
+        true,
+        ""
+      ],
+      [
+        -180,
+        -110,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        180,
+        -110,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        0,
+        -175,
+        90,
+        22,
+        true,
+        ""
+      ],
+      [
+        -180,
+        -175,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        180,
+        -175,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        -180,
+        -345,
+        75,
+        24,
+        true,
+        ""
+      ],
+      [
+        180,
+        -345,
+        75,
+        24,
+        true,
+        ""
+      ],
+      [
+        0,
+        -345,
+        90,
+        24,
+        true,
+        ""
+      ]
+    ],
+    "circles": []
+  },
+  "p2": {
+    "pts": [
+      [
+        -285.0,
+        17.0
+      ],
+      [
+        -277.0,
+        25.0
+      ],
+      [
+        277.0,
+        25.0
+      ],
+      [
+        285.0,
+        17.0
+      ],
+      [
+        285.0,
+        -107.0
+      ],
+      [
+        292.2,
+        -118.5
+      ],
+      [
+        312.8,
+        -128.5
+      ],
+      [
+        320.0,
+        -140.0
+      ],
+      [
+        320.0,
+        -507.0
+      ],
+      [
+        312.5,
+        -517.8
+      ],
+      [
+        292.5,
+        -525.2
+      ],
+      [
+        285.0,
+        -536.0
+      ],
+      [
+        285.0,
+        -573.0
+      ],
+      [
+        277.0,
+        -581.0
+      ],
+      [
+        -277.0,
+        -581.0
+      ],
+      [
+        -285.0,
+        -573.0
+      ],
+      [
+        -285.0,
+        -536.0
+      ],
+      [
+        -292.5,
+        -525.2
+      ],
+      [
+        -312.5,
+        -517.8
+      ],
+      [
+        -320.0,
+        -507.0
+      ],
+      [
+        -320.0,
+        -140.0
+      ],
+      [
+        -312.8,
+        -128.5
+      ],
+      [
+        -292.2,
+        -118.5
+      ],
+      [
+        -285.0,
+        -107.0
+      ]
+    ],
+    "bends": [
+      [
+        -285,
+        -35,
+        285,
+        -35,
+        "BEND_DOWN_BOT",
+        "30\u00b0 DOWN (60\u00b0 V-prep + weld BOTH sides + 2\u00d7 TOP straps)"
+      ],
+      [
+        -285,
+        -115,
+        285,
+        -115,
+        "BEND_UP_TOP",
+        "30\u00b0 UP flat 40mm dropped belly (3.0mm kerf TOP)"
+      ],
+      [
+        -285,
+        -132,
+        -285,
+        -515,
+        "BEND_UP_TOP",
+        "35\u00b0 UP LH Wing (clear of B2)"
+      ],
+      [
+        285,
+        -132,
+        285,
+        -515,
+        "BEND_UP_TOP",
+        "35\u00b0 UP RH Wing (clear of B2)"
+      ]
+    ],
+    "ribs": [
+      [
+        -235,
+        -135,
+        -235,
+        -510
+      ],
+      [
+        235,
+        -135,
+        235,
+        -510
+      ],
+      [
+        -185,
+        -15,
+        -185,
+        -75
+      ],
+      [
+        185,
+        -15,
+        185,
+        -75
+      ]
+    ],
+    "slots": [
+      [
+        -240,
+        0,
+        28,
+        12,
+        false,
+        "XM1 Keyhole"
+      ],
+      [
+        240,
+        0,
+        28,
+        12,
+        false,
+        "XM1 Keyhole"
+      ],
+      [
+        -230,
+        -551,
+        26,
+        12,
+        false,
+        "XM2 M10"
+      ],
+      [
+        0,
+        -551,
+        26,
+        12,
+        false,
+        "XM2 M10"
+      ],
+      [
+        230,
+        -551,
+        26,
+        12,
+        false,
+        "XM2 M10"
+      ],
+      [
+        155,
+        -240,
+        80,
+        22,
+        false,
+        ""
+      ],
+      [
+        155,
+        -395,
+        80,
+        22,
+        false,
+        ""
+      ],
+      [
+        -165,
+        -395,
+        80,
+        22,
+        false,
+        ""
+      ]
+    ],
+    "circles": [
+      [
+        -95,
+        -210,
+        22.5,
+        "R180A Diff Drain \u00d845 (verify!)"
+      ],
+      [
+        -55,
+        -425,
+        27.5,
+        "YD25 Sump Drain \u00d855 (or 110sq Hatch)"
+      ]
+    ]
+  },
+  "p3": {
+    "pts": [
+      [
+        -275.0,
+        22.0
+      ],
+      [
+        -267.0,
+        30.0
+      ],
+      [
+        267.0,
+        30.0
+      ],
+      [
+        275.0,
+        22.0
+      ],
+      [
+        275.0,
+        -37.0
+      ],
+      [
+        282.2,
+        -48.5
+      ],
+      [
+        302.8,
+        -58.5
+      ],
+      [
+        310.0,
+        -70.0
+      ],
+      [
+        310.0,
+        -402.0
+      ],
+      [
+        302.8,
+        -413.5
+      ],
+      [
+        282.2,
+        -423.5
+      ],
+      [
+        275.0,
+        -435.0
+      ],
+      [
+        275.0,
+        -491.0
+      ],
+      [
+        277.8,
+        -497.8
+      ],
+      [
+        282.2,
+        -502.2
+      ],
+      [
+        285.0,
+        -509.0
+      ],
+      [
+        285.0,
+        -669.0
+      ],
+      [
+        277.6,
+        -680.2
+      ],
+      [
+        257.4,
+        -688.8
+      ],
+      [
+        250.0,
+        -700.0
+      ],
+      [
+        250.0,
+        -729.0
+      ],
+      [
+        242.0,
+        -737.0
+      ],
+      [
+        -257.0,
+        -737.0
+      ],
+      [
+        -265.0,
+        -729.0
+      ],
+      [
+        -265.0,
+        -700.0
+      ],
+      [
+        -272.4,
+        -688.8
+      ],
+      [
+        -292.6,
+        -680.2
+      ],
+      [
+        -300.0,
+        -669.0
+      ],
+      [
+        -300.0,
+        -512.5
+      ],
+      [
+        -293.0,
+        -502.2
+      ],
+      [
+        -282.0,
+        -497.8
+      ],
+      [
+        -275.0,
+        -487.5
+      ],
+      [
+        -275.0,
+        -435.0
+      ],
+      [
+        -282.2,
+        -423.5
+      ],
+      [
+        -302.8,
+        -413.5
+      ],
+      [
+        -310.0,
+        -402.0
+      ],
+      [
+        -310.0,
+        -70.0
+      ],
+      [
+        -302.8,
+        -58.5
+      ],
+      [
+        -282.2,
+        -48.5
+      ],
+      [
+        -275.0,
+        -37.0
+      ]
+    ],
+    "bends": [
+      [
+        -275,
+        -45,
+        275,
+        -45,
+        "BEND_UP_TOP",
+        "6.0\u00b0 UP ramp XM2\u2192XM3 (cold-form / light score TOP)"
+      ],
+      [
+        -275,
+        -427,
+        275,
+        -427,
+        "BEND_DOWN_BOT",
+        "6.0\u00b0 flatten at XM3 (cold-form \u2014 NO hairline cut!)"
+      ],
+      [
+        -265,
+        -692,
+        250,
+        -692,
+        "BEND_UP_TOP",
+        "25\u00b0 UP Rear Ski Lip (2.5mm kerf TOP \u2014 full edge)"
+      ],
+      [
+        -275,
+        -62,
+        -275,
+        -410,
+        "BEND_UP_TOP",
+        "35\u00b0 UP LH Wing"
+      ],
+      [
+        275,
+        -62,
+        275,
+        -410,
+        "BEND_UP_TOP",
+        "35\u00b0 UP RH Wing"
+      ],
+      [
+        -265,
+        -505,
+        -265,
+        -677,
+        "BEND_UP_TOP",
+        "90\u00b0 UP LH Tail Rail (3.5mm kerf TOP)"
+      ],
+      [
+        250,
+        -505,
+        250,
+        -677,
+        "BEND_UP_TOP",
+        "90\u00b0 UP RH Tail Rail (3.5mm kerf TOP)"
+      ]
+    ],
+    "ribs": [
+      [
+        -255,
+        -60,
+        -255,
+        -680
+      ],
+      [
+        145,
+        -60,
+        145,
+        -680
+      ]
+    ],
+    "slots": [
+      [
+        -230,
+        0,
+        26,
+        12,
+        false,
+        "XM2 Keyhole"
+      ],
+      [
+        0,
+        0,
+        26,
+        12,
+        false,
+        "XM2 Keyhole"
+      ],
+      [
+        230,
+        0,
+        26,
+        12,
+        false,
+        "XM2 Keyhole"
+      ],
+      [
+        -220,
+        -472,
+        32,
+        12,
+        false,
+        "XM3 M10"
+      ],
+      [
+        220,
+        -472,
+        32,
+        12,
+        false,
+        "XM3 M10"
+      ],
+      [
+        210,
+        -135,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        210,
+        -210,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        210,
+        -285,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        210,
+        -360,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        -160,
+        -155,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        -160,
+        -255,
+        70,
+        22,
+        true,
+        ""
+      ],
+      [
+        -160,
+        -355,
+        70,
+        22,
+        true,
+        ""
+      ]
+    ],
+    "circles": [
+      [
+        0,
+        -255,
+        22.0,
+        "FS6R31A Drain \u00d844"
+      ],
+      [
+        -70,
+        -585,
+        19.0,
+        "TX15A Drain \u00d838 (1/2in sq)"
+      ],
+      [
+        -190,
+        -645,
+        5.5,
+        "Rear Hanger Strap M10"
+      ],
+      [
+        190,
+        -645,
+        5.5,
+        "Rear Hanger Strap M10"
+      ]
+    ]
+  }
+};
+
+(() => {
+  // Theme init (prefers-color-scheme + manual toggle)
+  const root = document.documentElement;
+  function safeGet(k, fb) { try { return localStorage.getItem(k) ?? fb; } catch { return fb; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
+
+  const storedTheme = safeGet('r51_theme', '');
+  const initDark = storedTheme ? storedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = initDark ? 'dark' : 'light';
+
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    safeSet('r51_theme', root.dataset.theme);
+    draw3D();
+  });
+
+  const state = {
+    tab: 'view3d',
+    sheet: 'p1',
+    explode: 0.12,
+    diffDrop: 25,
+    steel: '4',
+    showDrivetrain: true,
+    showCrossmembers: true,
+    showRibs: true,
+    xray: false,
+    cam: { yaw: -0.55, pitch: 0.38, zoom: 1.0, panX: 0, panY: 0 },
+  };
+
+  function getBeamH(dd) { return dd === 0 ? 0 : 40; }
+
+  function computeWeights() {
+    const t1 = state.steel === '4' ? 4 : 3;
+    const t2 = state.steel === '3' ? 3 : 4;
+    const t3 = state.steel === '4' ? 4 : 3;
+    const rho = 7.85;
+    const p1 = GEOM.areas.p1 * t1 * rho + GEOM.ribs_kg.p1;
+    const p2 = GEOM.areas.p2 * t2 * rho + GEOM.ribs_kg.p2;
+    const p3 = GEOM.areas.p3 * t3 * rho + GEOM.ribs_kg.p3;
+    // Honest dynamic bracket/beam/hardware mass: 7.9 kg with 40x40x4 XM2 drop beam + brackets, 3.7 kg stock without drop beam
+    const hw = state.diffDrop === 0 ? 3.7 : 7.9;
+    return { p1, p2, p3, hw, total: p1 + p2 + p3 + hw };
+  }
+
+  function updateKPIs() {
+    const w = computeWeights();
+    document.getElementById('hdr-weight').textContent = w.total.toFixed(1) + ' kg';
+    document.getElementById('w-p1').textContent = w.p1.toFixed(1) + ' kg';
+    document.getElementById('w-p2').textContent = w.p2.toFixed(1) + ' kg';
+    document.getElementById('w-p3').textContent = w.p3.toFixed(1) + ' kg';
+
+    const beamH = getBeamH(state.diffDrop);
+    // Stock R180A bottom sits ~15 mm above XM1 underside. Plate 2 top surface is (4 mm plate) below drop level:
+    // Gap = 15 (stock) + beamH - state.diffDrop - 4 (plate thickness offset relative to XM1 bottom) -> at 25mm drop & 40mm beam = 26 mm!
+    const gap = state.diffDrop === 0 ? 15 : (15 + beamH - state.diffDrop - 4);
+    const el = document.getElementById('hdr-gap');
+    el.textContent = gap + ' mm';
+    el.style.color = gap >= 15 ? 'var(--success)' : 'var(--error)';
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + state.tab).classList.remove('hidden');
+      if (state.tab === 'view3d') { resizeCanvas(); draw3D(); }
+      if (state.tab === 'blueprints') renderBlueprint();
+    });
+  });
+
+  // =========================================================================
+  // 3D ASSEMBLY VIEWER (EXACT REV 2.0 GEOMETRY — ZERO DETACHED WINGS!)
+  // =========================================================================
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(300, Math.floor(r.width * dpr));
+    canvas.height = Math.max(300, Math.floor(r.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function cssVar(n) { return getComputedStyle(root).getPropertyValue(n).trim(); }
+
+  function project(pt, cx, cy, scale) {
+    const { yaw, pitch } = state.cam;
+    const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const x1 = pt[0] * cyaw - pt[1] * syaw;
+    const y1 = pt[0] * syaw + pt[1] * cyaw;
+    const z1 = pt[2];
+    const y2 = y1 * cp - z1 * sp;
+    const z2 = y1 * sp + z1 * cp;
+    const persp = 2600 / (2600 - y2);
+    return { x: cx + x1 * scale * persp, y: cy - z2 * scale * persp, depth: y2 };
+  }
+
+  function boxFaces(x0, x1, y0, y1, z0, z1, fill, stroke, alpha = 1, label = null) {
+    const v = [
+      [x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],
+      [x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]
+    ];
+    const idx = [[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[0,4,7,3],[1,2,6,5]];
+    return idx.map((f, i) => ({ pts: f.map(k => v[k]), fill, stroke, alpha, label: i === 1 ? label : null }));
+  }
+
+  function buildScene() {
+    const faces = [];
+    const ex = state.explode;
+    const drop = getBeamH(state.diffDrop); // 0 or 40 mm
+    const cFg = cssVar('--fg'), cMuted = cssVar('--muted');
+    const cP1 = cssVar('--chart-1'), cP2 = cssVar('--chart-2'), cP3 = cssVar('--chart-3');
+    const cRib = cssVar('--chart-4'), cErr = cssVar('--error');
+    const isDark = root.dataset.theme === 'dark';
+    const alpha = state.xray ? 0.30 : 0.88;
+
+    // Car longitudinal S=0 at front 460mm bolts -> world X = S - 850
+    const ox = -850;
+    const zXM = 35; // Underside of XM1/XM2/XM3 datum
+
+    // 1. CHASSIS & CROSSMEMBERS
+    if (state.showCrossmembers) {
+      const zUp = ex * 85;
+      const railCol = isDark ? 'rgba(148,163,184,0.28)' : 'rgba(71,85,105,0.38)';
+      const xmCol = isDark ? 'rgba(148,163,184,0.52)' : 'rgba(51,65,85,0.72)';
+      faces.push(...boxFaces(ox - 20, ox + 1700, -350, -300, zXM + 15 + zUp, zXM + 90 + zUp, railCol, cMuted, 0.7));
+      faces.push(...boxFaces(ox - 20, ox + 1700, 300, 350, zXM + 15 + zUp, zXM + 90 + zUp, railCol, cMuted, 0.7));
+      // Front 460mm support (S=0, Z=+95 above XM1)
+      faces.push(...boxFaces(ox - 22, ox + 22, -300, 300, zXM + 95 + zUp, zXM + 135 + zUp, xmCol, cFg, 0.85, 'Front 460mm'));
+      // XM1 (S=430)
+      faces.push(...boxFaces(ox + 398, ox + 462, -300, 300, zXM + zUp, zXM + 65 + zUp, xmCol, cFg, 0.9, 'XM1'));
+      // XM2 (S=970)
+      faces.push(...boxFaces(ox + 938, ox + 1002, -300, 300, zXM + zUp, zXM + 65 + zUp, xmCol, cFg, 0.9, 'XM2'));
+      // XM2 40x40x4 SHS Drop Beam (seated FLUSH against XM2 underside!)
+      if (drop > 0) {
+        const zb = zXM - drop + zUp * 0.55;
+        faces.push(...boxFaces(ox + 950, ox + 990, -295, 295, zb, zb + drop, cErr, cFg, 0.92, '40×40×4 SHS Beam'));
+      }
+      // XM3 (S=1440)
+      faces.push(...boxFaces(ox + 1408, ox + 1472, -300, 300, zXM + zUp, zXM + 60 + zUp, xmCol, cFg, 0.9, 'XM3'));
+    }
+
+    // 2. DRIVETRAIN OVERLAY (UK RHD: LH = -Y, RH = +Y)
+    if (state.showDrivetrain) {
+      const zUp = ex * 115;
+      // R180A front diff (LH: Y=-195..-15, S=545..760, stock bottom = zXM+15, lowered by diffDrop)
+      const diffBot = zXM + 15 - state.diffDrop + zUp;
+      faces.push(...boxFaces(ox + 545, ox + 760, -195, -15, diffBot, diffBot + 145, 'rgba(220,38,38,0.52)', cErr, 0.85, `R180A (-${state.diffDrop}mm)`));
+      // Front propshaft (LH)
+      faces.push(...boxFaces(ox + 760, ox + 1470, -175, -135, diffBot + 42, diffBot + 82, 'rgba(220,38,38,0.40)', cErr, 0.8));
+      // YD25 Sump
+      faces.push(...boxFaces(ox + 680, ox + 945, -135, 135, zXM + 20 + zUp, zXM + 165 + zUp, 'rgba(14,165,233,0.45)', '#0ea5e9', 0.82, 'YD25 Sump'));
+      // FS6R31A 6MT
+      faces.push(...boxFaces(ox + 1015, ox + 1435, -110, 110, zXM + 25 + zUp, zXM + 195 + zUp, 'rgba(99,102,241,0.45)', '#6366f1', 0.82, 'FS6R31A 6MT'));
+      // TX15A Transfer Case + Actuator
+      faces.push(...boxFaces(ox + 1435, ox + 1675, -210, 85, zXM + 12 + zUp, zXM + 190 + zUp, 'rgba(245,158,11,0.48)', '#f59e0b', 0.85, 'TX15A + Motor'));
+      // RH Exhaust (UK Driver side: +Y)
+      faces.push(...boxFaces(ox + 920, ox + 1700, 170, 235, zXM + 32 + zUp, zXM + 92 + zUp, 'rgba(100,116,139,0.48)', cMuted, 0.78, 'RH Exhaust'));
+    }
+
+    // 3. PLATE 1 (S=-25..455, 0° front pad Z=+95, 25° ramp S=30..234, 0° belly S=234..455)
+    const p1z = zXM - 8 - ex * 95;
+    const p1x = ox - ex * 75;
+    faces.push(
+      // 0° horizontal front pad (S=-25..30, Z=+95)
+      { pts: [[p1x-25,-285,p1z+95],[p1x+30,-285,p1z+95],[p1x+30,285,p1z+95],[p1x-25,285,p1z+95]], fill: cP1, stroke: cFg, alpha },
+      // 25° approach ramp (S=30..234, Z=+95..0)
+      { pts: [[p1x+30,-285,p1z+95],[p1x+234,-285,p1z],[p1x+234,285,p1z],[p1x+30,285,p1z+95]], fill: cP1, stroke: cFg, alpha, label: 'PLATE 1 (Front)' },
+      // Flat belly + XM1 flange (S=234..455, Z=0 — ends 10 mm clear of Plate 2 drop bend!)
+      { pts: [[p1x+234,-285,p1z],[p1x+455,-285,p1z],[p1x+455,285,p1z],[p1x+234,285,p1z]], fill: cP1, stroke: cFg, alpha },
+      // 35° UP side wings ONLY on flat belly (S=249..404 — zero bend collision!)
+      { pts: [[p1x+249,-285,p1z],[p1x+404,-285,p1z],[p1x+404,-314,p1z+20],[p1x+249,-314,p1z+20]], fill: cP1, stroke: cFg, alpha },
+      { pts: [[p1x+249,285,p1z],[p1x+404,285,p1z],[p1x+404,314,p1z+20],[p1x+249,314,p1z+20]], fill: cP1, stroke: cFg, alpha }
+    );
+    if (state.showRibs) {
+      for (const ry of [-100, 100]) {
+        faces.push(
+          { pts: [[p1x+44,ry,p1z+89],[p1x+224,ry,p1z+5],[p1x+224,ry,p1z+35],[p1x+44,ry,p1z+119]], fill: cRib, stroke: cFg, alpha: 0.9 },
+          { pts: [[p1x+244,ry,p1z+4],[p1x+404,ry,p1z+4],[p1x+404,ry,p1z+34],[p1x+244,ry,p1z+34]], fill: cRib, stroke: cFg, alpha: 0.9 }
+        );
+      }
+    }
+
+    // 4. PLATE 2 (S=405..1000, bolts above P1 at XM1, 30° step S=465..534.3, full -40 mm belly before R180A!)
+    const p2z = zXM - 4 - ex * 155;
+    const p2x = ox;
+    const stepEnd = drop > 0 ? 534.3 : 534.3;
+    faces.push(
+      // XM1 front tongue (S=405..465, Z=0)
+      { pts: [[p2x+405,-285,p2z],[p2x+465,-285,p2z],[p2x+465,285,p2z],[p2x+405,285,p2z]], fill: cP2, stroke: cFg, alpha },
+      // 30° steep diff-drop step (S=465..534.3, Z=0..-drop)
+      { pts: [[p2x+465,-285,p2z],[p2x+stepEnd,-285,p2z-drop],[p2x+stepEnd,285,p2z-drop],[p2x+465,285,p2z]], fill: cP2, stroke: cFg, alpha },
+      // Full-depth dropped belly (S=534.3..1000, Z=-drop)
+      { pts: [[p2x+stepEnd,-285,p2z-drop],[p2x+1000,-285,p2z-drop],[p2x+1000,285,p2z-drop],[p2x+stepEnd,285,p2z-drop]], fill: cP2, stroke: cFg, alpha, label: 'PLATE 2 (Sump/Diff)' },
+      // 35° UP side wings ONLY on flat belly (S=551..934 — BOTH LH & RH cleanly attached!)
+      { pts: [[p2x+551,-285,p2z-drop],[p2x+934,-285,p2z-drop],[p2x+934,-314,p2z-drop+20],[p2x+551,-314,p2z-drop+20]], fill: cP2, stroke: cFg, alpha },
+      { pts: [[p2x+551,285,p2z-drop],[p2x+934,285,p2z-drop],[p2x+934,314,p2z-drop+20],[p2x+551,314,p2z-drop+20]], fill: cP2, stroke: cFg, alpha }
+    );
+    if (state.showRibs) {
+      // Outboard 25x8 ribs at +/-235 mm (clear of R180A & sump!)
+      for (const ry of [-235, 235]) {
+        faces.push({ pts: [[p2x+554,ry,p2z-drop+4],[p2x+929,ry,p2z-drop+4],[p2x+929,ry,p2z-drop+29],[p2x+554,ry,p2z-drop+29]], fill: cRib, stroke: cFg, alpha: 0.92 });
+      }
+      // Twin 60x6 backing straps across B1 downward bend at +/-185 mm
+      if (drop > 0) {
+        for (const ry of [-185, 185]) {
+          faces.push({ pts: [[p2x+445,ry-15,p2z+5],[p2x+465,ry-15,p2z+5],[p2x+498,ry-15,p2z-19],[p2x+498,ry+15,p2z-19],[p2x+465,ry+15,p2z+5],[p2x+445,ry+15,p2z+5]], fill: cRib, stroke: cFg, alpha: 0.92 });
+        }
+      }
+    }
+
+    // 5. PLATE 3 (S=940..1705, bolts ABOVE P2 at XM2, exact 6.0° climb S=1015..1395 to XM3 Z=0, zero XM2/XM3 embedding!)
+    const p3z = zXM - 4 - ex * 100;
+    const p3x = ox + ex * 75;
+    faces.push(
+      // XM2 front tongue (S=940..1015, Z=-drop+4 -> sits directly above P2, below XM2 beam!)
+      { pts: [[p3x+940,-275,p3z-drop+4],[p3x+1015,-275,p3z-drop+4],[p3x+1015,275,p3z-drop+4],[p3x+940,275,p3z-drop+4]], fill: cP3, stroke: cFg, alpha },
+      // Exact 6.0° climb back to XM3 (S=1015..1395)
+      { pts: [[p3x+1015,-275,p3z-drop+4],[p3x+1395,-275,p3z],[p3x+1395,275,p3z],[p3x+1015,275,p3z-drop+4]], fill: cP3, stroke: cFg, alpha, label: 'PLATE 3 (6MT/TX15A)' },
+      // XM3 & TX15A tail belly (S=1395..1660, LH -265 / RH +250)
+      { pts: [[p3x+1395,-265,p3z],[p3x+1660,-265,p3z],[p3x+1660,250,p3z],[p3x+1395,250,p3z]], fill: cP3, stroke: cFg, alpha },
+      // 25° UP rear ski lip (S=1660..1701, Z=+19)
+      { pts: [[p3x+1660,-265,p3z],[p3x+1701,-265,p3z+19],[p3x+1701,250,p3z+19],[p3x+1660,250,p3z]], fill: cP3, stroke: cFg, alpha },
+      // Mid 35° side wings (S=1032..1378, clear of bends!)
+      { pts: [[p3x+1032,-275,p3z-drop*0.95+4],[p3x+1378,-275,p3z-drop*0.04],[p3x+1378,-304,p3z-drop*0.04+20],[p3x+1032,-304,p3z-drop*0.95+24]], fill: cP3, stroke: cFg, alpha },
+      { pts: [[p3x+1032,275,p3z-drop*0.95+4],[p3x+1378,275,p3z-drop*0.04],[p3x+1378,304,p3z-drop*0.04+20],[p3x+1032,304,p3z-drop*0.95+24]], fill: cP3, stroke: cFg, alpha },
+      // Rear 90° UP rigid box-channel tail rails (S=1473..1645, 35 mm tall!)
+      { pts: [[p3x+1473,-265,p3z],[p3x+1645,-265,p3z],[p3x+1645,-265,p3z+35],[p3x+1473,-265,p3z+35]], fill: cP3, stroke: cFg, alpha },
+      { pts: [[p3x+1473,250,p3z],[p3x+1645,250,p3z],[p3x+1645,250,p3z+35],[p3x+1473,250,p3z+35]], fill: cP3, stroke: cFg, alpha }
+    );
+    if (state.showRibs) {
+      // Outboard 40x6 spine ribs at -255 & +145 (pie-cut 6° at XM3, ZERO drivetrain/vent/XM3 collision!)
+      for (const ry of [-255, 145]) {
+        faces.push(
+          { pts: [[p3x+1030,ry,p3z-drop+8],[p3x+1395,ry,p3z+4],[p3x+1395,ry,p3z+44],[p3x+1030,ry,p3z-drop+48]], fill: cRib, stroke: cFg, alpha: 0.92 },
+          { pts: [[p3x+1395,ry,p3z+4],[p3x+1648,ry,p3z+4],[p3x+1648,ry,p3z+44],[p3x+1395,ry,p3z+44]], fill: cRib, stroke: cFg, alpha: 0.92 }
+        );
+      }
+    }
+
+    return faces;
+  }
+
+  function draw3D() {
+    const r = canvas.parentElement.getBoundingClientRect();
+    const w = r.width, h = r.height;
+    ctx.clearRect(0, 0, w, h);
+    const isDark = root.dataset.theme === 'dark';
+    ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.05)' : 'rgba(15,23,42,0.06)';
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx < w; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+    for (let gy = 0; gy < h; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+    const cx = w * 0.5 + state.cam.panX;
+    const cy = h * 0.52 + state.cam.panY;
+    const scale = (Math.min(w, h) / 1450) * state.cam.zoom;
+
+    const projected = buildScene().map(f => {
+      const p = f.pts.map(pt => project(pt, cx, cy, scale));
+      const avgDepth = p.reduce((s, q) => s + q.depth, 0) / p.length;
+      return { ...f, p, avgDepth };
+    });
+    projected.sort((a, b) => a.avgDepth - b.avgDepth);
+
+    const labels = [];
+    for (const f of projected) {
+      ctx.save();
+      ctx.globalAlpha = f.alpha;
+      ctx.beginPath();
+      f.p.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+      ctx.closePath();
+      ctx.fillStyle = f.fill;
+      ctx.fill();
+      ctx.globalAlpha = Math.min(1, f.alpha + 0.12);
+      ctx.strokeStyle = f.stroke;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+      if (f.label) {
+        labels.push({
+          x: f.p.reduce((s, q) => s + q.x, 0) / f.p.length,
+          y: f.p.reduce((s, q) => s + q.y, 0) / f.p.length,
+          text: f.label
+        });
+      }
+    }
+
+    const cCard = cssVar('--card'), cFg = cssVar('--fg'), cBorder = cssVar('--border');
+    ctx.font = '600 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const lb of labels) {
+      const tw = ctx.measureText(lb.text).width + 12;
+      ctx.fillStyle = cCard; ctx.globalAlpha = 0.9;
+      ctx.fillRect(lb.x - tw/2, lb.y - 10, tw, 20);
+      ctx.strokeStyle = cBorder; ctx.lineWidth = 1;
+      ctx.strokeRect(lb.x - tw/2, lb.y - 10, tw, 20);
+      ctx.globalAlpha = 1; ctx.fillStyle = cFg;
+      ctx.fillText(lb.text, lb.x, lb.y);
+    }
+  }
+
+  let drag = false, lx = 0, ly = 0;
+  canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return;
+    state.cam.yaw += (e.clientX - lx) * 0.008;
+    state.cam.pitch = Math.max(-1.4, Math.min(1.4, state.cam.pitch + (e.clientY - ly) * 0.008));
+    lx = e.clientX; ly = e.clientY;
+    draw3D();
+  });
+  const endDrag = () => { drag = false; };
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.cam.zoom = Math.max(0.55, Math.min(2.3, state.cam.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+    draw3D();
+  }, { passive: false });
+
+  document.querySelectorAll('.cam-btn').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.cam;
+    if (m === 'iso') state.cam = { yaw: -0.55, pitch: 0.38, zoom: 1.0, panX: 0, panY: 0 };
+    if (m === 'side') state.cam = { yaw: 0.0, pitch: 0.03, zoom: 1.05, panX: 0, panY: 8 };
+    if (m === 'under') state.cam = { yaw: -0.32, pitch: -0.82, zoom: 1.05, panX: 0, panY: 0 };
+    if (m === 'diff') state.cam = { yaw: 0.18, pitch: -0.10, zoom: 1.65, panX: 90, panY: 12 };
+    draw3D();
+  }));
+
+  document.getElementById('explodeSlider').addEventListener('input', e => {
+    state.explode = Number(e.target.value) / 100;
+    document.getElementById('explodeVal').textContent = e.target.value + '%';
+    draw3D();
+  });
+  document.getElementById('diffDropSelect').addEventListener('change', e => {
+    state.diffDrop = Number(e.target.value);
+    updateKPIs(); draw3D();
+  });
+  document.getElementById('steelSelect').addEventListener('change', e => {
+    state.steel = e.target.value; updateKPIs();
+  });
+  ['chkDrivetrain','chkCrossmembers','chkRibs','chkXray'].forEach(id => {
+    document.getElementById(id).addEventListener('change', e => {
+      const m = { chkDrivetrain:'showDrivetrain', chkCrossmembers:'showCrossmembers', chkRibs:'showRibs', chkXray:'xray' };
+      state[m[id]] = e.target.checked; draw3D();
+    });
+  });
+
+  // =========================================================================
+  // TAB 2: 2D BLUEPRINTS (DIRECT FROM AUDITED GEOM — SVG Y = -DXF Y FOR TOP VIEW!)
+  // =========================================================================
+  const DXF_FILES = {
+    p1: './dxf/plate1_front_radiator.dxf',
+    p2: './dxf/plate2_sump_diffdrop.dxf',
+    p3: './dxf/plate3_gearbox_tcase.dxf',
+    brackets: './dxf/brackets_ribs_hatch.dxf',
+    nest: './dxf/sheet_nesting_2000x1000.dxf'
+  };
+
+  const SHEET_META = {
+    p1: {
+      title: 'Plate 1 — Front / Radiator & Lower Intercooler Skid (501 × 640 mm Flat)',
+      vb: '-420 -85 840 625',
+      dims: [
+        [-230, -45, 230, -45, '460 mm (Spanish 05–09 Pitch)'],
+        [-320, 505, 320, 505, '640 mm Flat Width (570 Belly + 2×35 Wings)'],
+        [365, -25, 365, 476, '501 mm Dev. Length'],
+        [-365, 0, -365, 451, '451 mm Flat → 430.0 mm 3D Pitch']
+      ],
+      notes: [
+        { h:'0° Flat Front Mounting Pad', p:'The front 55 mm lip sits horizontal (0°) at +95 mm above XM1, so vertical radiator-support bolts OR 6 mm bull-bar L-brackets bolt completely flat. Route primary front rock-impact loads into the winch-bar cradle or M12×1.25 chassis rail holes — NOT solely into the thin 1.5 mm radiator crossmember.' },
+        { h:'Zero Bend or Rib Collisions', p:'35° UP side wings exist ONLY on the flat belly (15 mm clear of B2). All 6 ramp vents & 3 washout slots sit ≥39 mm clear of the 30×6 mm top-face spine ribs.' },
+        { h:'Clear of Plate 2 Step', p:'Rear XM1 flange terminates at 25 mm aft of XM1 bolts — leaving a clean 10 mm gap ahead of Plate 2’s 30° downward diff-drop step.' }
+      ]
+    },
+    p2: {
+      title: 'Plate 2 — Sump & Dropped R180A Diff Skid (606 × 640 mm Flat • 40 mm Drop)',
+      vb: '-420 -85 840 730',
+      dims: [
+        [-285, -45, 285, -45, '570 mm XM1 Keyhole Tongue (Tucks ABOVE Plate 1)'],
+        [-320, 612, 320, 612, '640 mm Flat Width (570 Belly + 2×35 Wings)'],
+        [365, -25, 365, 581, '606 mm Dev. Length'],
+        [-365, 0, -365, 551, '551 mm Flat → 540.3 mm 3D Pitch']
+      ],
+      notes: [
+        { h:'Reaches Full -40 mm Drop BEFORE R180A Diff', p:'Drops 30° immediately aft of XM1 (35 mm behind bolt line), reaching full -40 mm depth at S=534.3 mm — 11 mm AHEAD of the dropped R180A diff casing for 26 mm real air gap! Back the downward bend with the 2× 60×6 mm top straps at ±185 mm.' },
+        { h:'Outboard Ribs + Independent Keyhole Drop', p:'25×8 mm spine ribs run at ±235 mm — completely outboard of BOTH R180A diff and YD25 sump. Open-ended XM1 keyhole slots let you drop Plate 2 solo without unbolting Plate 1 or 3.' },
+        { h:'Stock Diff (0 mm Drop) Note', p:'If you do NOT have a diff drop fitted, omit the B1 (Y=-35) & B2 (Y=-115) bends and cut Plate 2 straight flat (595 mm length) directly to XM2.' }
+      ]
+    },
+    p3: {
+      title: 'Plate 3 — FS6R31A 6MT & TX15A Transfer Case Skid (767 × 620 mm Flat)',
+      vb: '-430 -85 860 885',
+      dims: [
+        [-275, -50, 275, -50, '550 mm XM2 Keyhole Tongue (Tucks ABOVE Plate 2)'],
+        [-265, 768, 250, 768, '515 mm TX15A Tail (+ 90° Upturned Box Rails)'],
+        [365, -30, 365, 737, '767 mm Dev. Length'],
+        [-375, 0, -375, 472, '472 mm Flat → 470.0 mm 3D Pitch']
+      ],
+      notes: [
+        { h:'Rigid TX15A Cantilever + Rear Hanger Straps', p:'Outboard 40×6 mm continuous spine ribs (-255/+145 mm, 6° pie-cut at XM3) PLUS 90° upturned 35 mm tail box-rails triple cantilever stiffness while staying 100% clear of FS6R31A, TX15A, XM3 bolts & RH exhaust. Tie the M10 tail holes (±190) to frame rails with the 2× 6 mm hanger straps.' },
+        { h:'Exact 6.0° Recovery Slope', p:'Climbs exactly 40.0 mm over 380 mm from the 40×40×4 SHS XM2 beam back to stock XM3 height. Cold-form both 6° bends over a bench edge (never cut an unweldable hairline slit).' },
+        { h:'2007–2009 Euro 4 DPF Check (RH)', p:'RH vents sit 30 mm outboard of the +145 rib to dump YD25 exhaust heat. On 2007–2009 Euro 4 DPF trucks, verify clearance to low DPF pressure tubes & temp sensors on the RH side.' }
+      ]
+    },
+    brackets: {
+      title: 'XM2 40×40×4 SHS Beam, 6 mm L-Brackets, Open-Rear U-Guards & Optional Flush M8 Hatch',
+      notes: [
+        { h:'XM2 40×40×4 SHS Direct-Bearing Drop Beam', p:'600 mm length of 40×40×4 mm SHS seated FLUSH against the underside of XM2 in direct compression bearing. Weld M10 nuts to an internal bar strip BEFORE capping ends — ZERO holes in the top compression flange! Attach via 6 mm gusseted L-brackets to XM2 end bolts, OR thru-bolt using 20×3.0 mm (14 mm ID) crush sleeves.' },
+        { h:'7× Open-Rear U-Channel Bolt Guards (No Pipe Traps!)', p:'Weld 12×12 mm solid square bar in an open-rear horseshoe (34 mm clear ID, 45° front bevel) around XM1 (2×), XM2 (3×), and XM3 (2×) slots. Sockets & Ø30 washers fit anywhere along the slot and UK clay flushes straight out the back.' },
+        { h:'True-Flush M8 Oil Hatch (Optional)', p:'For daily oil changes, a Ø55 drain hole + Fumoto F103N M12×1.25 valve is cleanest. If you want a covered hatch, cut a 110×110 window, weld the 150×150 frame on TOP so the 106×106 lid sits 100% flush, secured by a front slide-in hook + 2× rear M8 hex flange bolts (NEVER M6 CSK!).' }
+      ]
+    },
+    nest: {
+      title: 'UK Standard 2000 × 1000 × 4 mm S275JR Sheet Nesting (Pure +90° CCW Rotation, det = +1)',
+      notes: [
+        { h:'76 mm Spare Length Margin!', p:'501 (Plate 1) + 20 kerf + 606 (Plate 2) + 20 kerf + 767 (Plate 3) = 1914 mm (placed X=10..1924 mm ≤ 2000 mm). Max width = 640 mm (Y=15..655 mm), fitting easily in a 670 mm guillotine blank.' },
+        { h:'True Top-View (No Mirror Flip)', p:'Every plate is rotated strictly +90° CCW (det=+1): TOP (chassis) face UP, Nose LEFT, LH (Pass) DOWN, RH (Driver) UP. Matches individual DXFs 100%.' },
+        { h:'1980 × 280 mm 4 mm Spare Strip', p:'Use the spare 4 mm strip for the oil hatch lid & top frame, heavy plate washers, and spare gussets. Buy 6 mm flat bar separately for the structural spine ribs, bull-bar L-brackets, XM2 L-brackets & rear hanger straps.' }
+      ]
+    }
+  };
+
+  function renderPlateSvg(key) {
+    const g = GEOM[key];
+    const m = SHEET_META[key];
+    // Convert DXF (+Y UP) -> SVG (+Y DOWN) by negating Y! Keeps -X = LH LEFT, +X = RH RIGHT, Nose TOP = true TOP VIEW!
+    const ptsStr = g.pts.map(([x, y]) => `${x},${-y}`).join(' ');
+    const ribsSvg = g.ribs.map(([x1, y1, x2, y2]) =>
+      `<line x1="${x1}" y1="${-y1}" x2="${x2}" y2="${-y2}" stroke="var(--chart-4)" stroke-width="6" stroke-linecap="round"/>`
+    ).join('');
+    const bendsSvg = g.bends.map(([x1, y1, x2, y2, lyr, txt]) => {
+      const isUp = lyr === 'BEND_UP_TOP';
+      const col = isUp ? 'var(--error)' : 'var(--warning)';
+      const dash = isUp ? '10 6' : '4 5';
+      const sx1 = x1, sy1 = -y1, sx2 = x2, sy2 = -y2;
+      const mx = (sx1 + sx2) / 2, my = (sy1 + sy2) / 2;
+      const vert = Math.abs(sx1 - sx2) < 5;
+      const lbl = vert
+        ? `<text x="${mx + (sx1 < 0 ? -12 : 12)}" y="${my}" fill="${col}" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(${sx1 < 0 ? -90 : 90} ${mx + (sx1 < 0 ? -12 : 12)} ${my})">${txt}</text>`
+        : `<text x="${mx}" y="${my - 7}" fill="${col}" font-size="12" font-weight="700" text-anchor="middle">[${isUp ? 'UP' : 'DOWN'}] ${txt}</text>`;
+      return `<line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="${col}" stroke-width="2.8" stroke-dasharray="${dash}"/>${lbl}`;
+    }).join('');
+    const slotsSvg = g.slots.map(([cx, cy, l, w, h, lbl]) => {
+      const sw = h ? l : w, sh = h ? w : l, rx = Math.min(sw, sh) / 2;
+      const sy = -cy;
+      return `<rect x="${cx - sw/2}" y="${sy - sh/2}" width="${sw}" height="${sh}" rx="${rx}" fill="var(--bg)" stroke="var(--success)" stroke-width="2.2"/>` +
+        (lbl ? `<text x="${cx}" y="${sy - sh/2 - 5}" fill="var(--success)" font-size="11" font-weight="700" text-anchor="middle">${lbl}</text>` : '');
+    }).join('');
+    const circsSvg = g.circles.map(([cx, cy, r, lbl]) => {
+      const sy = -cy;
+      return `<circle cx="${cx}" cy="${sy}" r="${r}" fill="var(--bg)" stroke="var(--success)" stroke-width="2.4"/>` +
+        `<text x="${cx}" y="${sy + r + 14}" fill="var(--fg)" font-size="11" font-weight="600" text-anchor="middle">${lbl}</text>`;
+    }).join('');
+    const dimsSvg = m.dims.map(([x1, y1, x2, y2, txt]) => {
+      const vert = Math.abs(x1 - x2) < 2;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="1.6"/>` +
+        `<circle cx="${x1}" cy="${y1}" r="3" fill="var(--muted)"/><circle cx="${x2}" cy="${y2}" r="3" fill="var(--muted)"/>` +
+        `<text x="${mx}" y="${my - 7}" fill="var(--fg)" font-size="12" font-weight="700" text-anchor="middle" ${vert ? `transform="rotate(-90 ${mx} ${my})"` : ''}>${txt}</text>`;
+    }).join('');
+
+    return `
+      <div class="row between text-xs" style="margin-bottom:8px;">
+        <strong>${m.title}</strong>
+        <span class="mono muted">TOP FACE (CHASSIS UP) • ↑ FRONT • ← LH (PASS) | RH (DRIVER) →</span>
+      </div>
+      <svg viewBox="${m.vb}" style="width:100%; min-width:560px; max-height:540px; height:auto;">
+        <line x1="0" y1="-60" x2="0" y2="790" stroke="var(--muted)" stroke-width="1" stroke-dasharray="12 6 3 6" opacity="0.45"/>
+        <polygon points="${ptsStr}" fill="var(--primary)" fill-opacity="0.11" stroke="var(--fg)" stroke-width="2.8"/>
+        ${ribsSvg}${bendsSvg}${slotsSvg}${circsSvg}${dimsSvg}
+      </svg>`;
+  }
+
+  function renderBlueprint() {
+    const key = state.sheet;
+    const dl = document.getElementById('btnDownloadDxf');
+    dl.href = DXF_FILES[key];
+    dl.download = DXF_FILES[key].split('/').pop();
+
+    const box = document.getElementById('svgContainer');
+    if (key === 'p1' || key === 'p2' || key === 'p3') {
+      box.innerHTML = renderPlateSvg(key);
+    } else if (key === 'nest') {
+      // Pure +90° CCW rotation (same as sheet_nesting_2000x1000.dxf): x_s = -y + ox, y_s_dxf = x + oy -> svg_y = 1000 - y_s_dxf
+      const mapPoly = (pts, ox, oy) => pts.map(([x, y]) => `${(-y + ox).toFixed(1)},${(1000 - (x + oy)).toFixed(1)}`).join(' ');
+      box.innerHTML = `
+        <div class="row between text-xs" style="margin-bottom:8px;">
+          <strong>${SHEET_META.nest.title}</strong>
+          <span class="mono muted">← NOSE LEFT • TOP FACE UP • RH (DRIVER) TOP / LH (PASS) BOTTOM</span>
+        </div>
+        <svg viewBox="-50 -55 2100 1125" style="width:100%; min-width:640px; height:auto;">
+          <rect x="0" y="0" width="2000" height="1000" fill="none" stroke="var(--fg)" stroke-width="4" stroke-dasharray="14 8"/>
+          <text x="1000" y="-18" fill="var(--fg)" font-size="25" font-weight="700" text-anchor="middle">UK STANDARD SHEET: 2000 × 1000 × 4 mm S275JR (62.8 kg RAW)</text>
+          <!-- Spare 4mm strip at top of SVG (DXF Y=675..955 -> SVG Y=45..325) -->
+          <rect x="10" y="45" width="1980" height="280" fill="var(--chart-4)" fill-opacity="0.14" stroke="var(--chart-4)" stroke-width="3" stroke-dasharray="10 6"/>
+          <text x="1000" y="170" fill="var(--fg)" font-size="24" font-weight="700" text-anchor="middle">SPARE 4 mm STRIP (1980 × 280 mm)</text>
+          <text x="1000" y="210" fill="var(--muted)" font-size="20" text-anchor="middle">Oil Hatch Lid &amp; Frame • Heavy Washers • Spare Gussets (Buy 6 mm Flat Bar for Ribs &amp; Structural Brackets)</text>
+          <!-- Plates -->
+          <polygon points="${mapPoly(GEOM.p1.pts, 35, 335)}" fill="var(--chart-1)" fill-opacity="0.24" stroke="var(--chart-1)" stroke-width="4"/>
+          <text x="260" y="665" fill="var(--fg)" font-size="26" font-weight="700" text-anchor="middle">PLATE 1 (501×640)</text>
+          <polygon points="${mapPoly(GEOM.p2.pts, 556, 335)}" fill="var(--chart-2)" fill-opacity="0.24" stroke="var(--chart-2)" stroke-width="4"/>
+          <text x="835" y="665" fill="var(--fg)" font-size="26" font-weight="700" text-anchor="middle">PLATE 2 (606×640)</text>
+          <polygon points="${mapPoly(GEOM.p3.pts, 1187, 335)}" fill="var(--chart-3)" fill-opacity="0.24" stroke="var(--chart-3)" stroke-width="4"/>
+          <text x="1540" y="665" fill="var(--fg)" font-size="26" font-weight="700" text-anchor="middle">PLATE 3 (767×620)</text>
+          <line x1="10" y1="1038" x2="1924" y2="1038" stroke="var(--muted)" stroke-width="3"/>
+          <text x="967" y="1064" fill="var(--fg)" font-size="23" font-weight="700" text-anchor="middle">Used Length: 1914 mm / 2000 mm (76 mm Spare Margin!) • Max Blank Width: 640 mm (Guillotine @ 670 mm)</text>
+        </svg>`;
+    } else {
+      box.innerHTML = `
+        <div class="row between text-xs" style="margin-bottom:8px;"><strong>${SHEET_META.brackets.title}</strong><span class="mono muted">ALL UNITS MM • MATCHES brackets_ribs_hatch.dxf</span></div>
+        <svg viewBox="0 0 940 470" style="width:100%; min-width:600px; height:auto;">
+          <!-- 1. XM2 40x40x4 SHS Drop Beam + 6mm Gusseted L-Brackets -->
+          <g transform="translate(16, 18)">
+            <text x="0" y="14" fill="var(--fg)" font-size="13" font-weight="700">1. XM2 Drop Beam (40×40×4 SHS, L=600) + 6 mm Gusseted L-Brackets (BOTTOM VIEW)</text>
+            <rect x="55" y="32" width="520" height="44" fill="var(--error)" fill-opacity="0.18" stroke="var(--fg)" stroke-width="2"/>
+            <!-- Gusseted 6mm L-brackets -->
+            <rect x="0" y="24" width="55" height="60" fill="var(--chart-4)" fill-opacity="0.28" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="575" y="24" width="55" height="60" fill="var(--chart-4)" fill-opacity="0.28" stroke="var(--fg)" stroke-width="2"/>
+            <circle cx="20" cy="40" r="5" fill="none" stroke="var(--success)" stroke-width="2"/><circle cx="20" cy="68" r="5" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <circle cx="610" cy="40" r="5" fill="none" stroke="var(--success)" stroke-width="2"/><circle cx="610" cy="68" r="5" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <!-- 3x internal M10 welded nuts on bottom face -->
+            <circle cx="95" cy="54" r="6" fill="none" stroke="var(--success)" stroke-width="2.5"/>
+            <circle cx="315" cy="54" r="6" fill="none" stroke="var(--success)" stroke-width="2.5"/>
+            <circle cx="535" cy="54" r="6" fill="none" stroke="var(--success)" stroke-width="2.5"/>
+            <text x="95" y="96" fill="var(--muted)" font-size="11" text-anchor="middle">-230 (M10)</text>
+            <text x="315" y="96" fill="var(--muted)" font-size="11" text-anchor="middle">0 (M10)</text>
+            <text x="535" y="96" fill="var(--muted)" font-size="11" text-anchor="middle">+230 (M10)</text>
+            <!-- End Section showing direct bearing against XM2 + zero top holes -->
+            <rect x="690" y="20" width="90" height="22" fill="var(--muted)" fill-opacity="0.25" stroke="var(--muted)" stroke-width="1.5"/>
+            <text x="735" y="35" fill="var(--fg)" font-size="10" text-anchor="middle">OEM XM2 (Bearing)</text>
+            <rect x="708" y="42" width="54" height="54" fill="var(--error)" fill-opacity="0.18" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="716" y="50" width="38" height="38" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>
+            <text x="735" y="110" fill="var(--muted)" font-size="11" text-anchor="middle">40×40×4 SHS (Closed Top!)</text>
+          </g>
+
+          <!-- 2. Open-Rear U-Channel Bolt Guards (7x) -->
+          <g transform="translate(16, 155)">
+            <text x="0" y="14" fill="var(--fg)" font-size="13" font-weight="700">2. Open-Rear U-Channel Bolt Guards (×7, 12×12 Solid Bar)</text>
+            <!-- Top view of horseshoe -->
+            <path d="M 10,95 L 10,36 L 68,36 L 68,95 L 56,95 L 56,48 L 22,48 L 22,95 Z" fill="var(--chart-3)" fill-opacity="0.28" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="33" y="54" width="12" height="28" rx="6" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <text x="39" y="114" fill="var(--muted)" font-size="11" text-anchor="middle">34 mm ID • Open Rear</text>
+            <!-- Side bevel -->
+            <polygon points="105,84 120,66 185,66 185,84" fill="var(--chart-3)" fill-opacity="0.28" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="95" y1="84" x2="195" y2="84" stroke="var(--fg)" stroke-width="3"/>
+            <text x="145" y="102" fill="var(--muted)" font-size="11" text-anchor="middle">← 45° Lead Bevel (12 mm tall)</text>
+          </g>
+
+          <!-- 3. Recessed Flush M8 Oil Hatch -->
+          <g transform="translate(275, 155)">
+            <text x="0" y="14" fill="var(--fg)" font-size="13" font-weight="700">3. Optional Recessed Flush Oil Hatch (2× M8 + Hook)</text>
+            <rect x="0" y="28" width="106" height="106" rx="4" fill="var(--chart-2)" fill-opacity="0.2" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="30" y="22" width="46" height="8" fill="var(--chart-2)" stroke="var(--fg)" stroke-width="1.5"/>
+            <circle cx="22" cy="116" r="4.5" fill="var(--success)"/><circle cx="84" cy="116" r="4.5" fill="var(--success)"/>
+            <text x="53" y="82" fill="var(--fg)" font-size="11" font-weight="700" text-anchor="middle">LID 106×106</text>
+            <text x="53" y="150" fill="var(--muted)" font-size="11" text-anchor="middle">Front Hook + 2× M8 Hex</text>
+
+            <rect x="130" y="24" width="124" height="124" rx="4" fill="var(--chart-2)" fill-opacity="0.10" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="148" y="42" width="88" height="88" fill="var(--surface)" stroke="var(--success)" stroke-width="2"/>
+            <text x="192" y="90" fill="var(--fg)" font-size="11" text-anchor="middle">108×108</text>
+            <text x="192" y="164" fill="var(--muted)" font-size="11" text-anchor="middle">150×150 Top Recess Ring</text>
+          </g>
+
+          <!-- 4. Bull-Bar L-Brackets, TX15A Rear Straps & RH Rail Nut-Plates -->
+          <g transform="translate(575, 155)">
+            <text x="0" y="14" fill="var(--fg)" font-size="13" font-weight="700">4. 6 mm Brackets &amp; Rail Nut-Plates</text>
+            <!-- Bull-bar L-bracket -->
+            <rect x="0" y="28" width="54" height="130" fill="var(--chart-1)" fill-opacity="0.2" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="0" y1="93" x2="54" y2="93" stroke="var(--error)" stroke-width="2" stroke-dasharray="6 4"/>
+            <rect x="14" y="54" width="26" height="10" rx="5" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <rect x="21" y="108" width="12" height="28" rx="6" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <text x="27" y="174" fill="var(--muted)" font-size="11" text-anchor="middle">Bull-Bar ×2</text>
+            <!-- TX15A Rear Hanger Strap -->
+            <rect x="82" y="28" width="220" height="38" fill="var(--chart-3)" fill-opacity="0.2" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="137" y1="28" x2="137" y2="66" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="247" y1="28" x2="247" y2="66" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4"/>
+            <rect x="96" y="42" width="24" height="10" rx="5" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <rect x="264" y="42" width="24" height="10" rx="5" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <text x="192" y="82" fill="var(--muted)" font-size="11" text-anchor="middle">TX15A Rear Frame Hanger Straps ×2 (40×220×6)</text>
+            <!-- RH Rail Capture Nut-Plate -->
+            <rect x="82" y="102" width="140" height="32" fill="var(--chart-4)" fill-opacity="0.2" stroke="var(--fg)" stroke-width="2"/>
+            <circle cx="112" cy="118" r="6" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <circle cx="192" cy="118" r="6" fill="none" stroke="var(--success)" stroke-width="2"/>
+            <text x="152" y="150" fill="var(--muted)" font-size="11" text-anchor="middle">RH Rail Nut-Plate ×2 (140×32×6, M12×1.25)</text>
+          </g>
+
+          <!-- 5. Plate 2 B1 Top Backing Straps -->
+          <g transform="translate(16, 350)">
+            <text x="0" y="14" fill="var(--fg)" font-size="13" font-weight="700">5. Plate 2 B1 Downward-Bend Top Backing Straps (×2, 60×90×6 mm — Bent 30° &amp; Welded at X=±185)</text>
+            <rect x="0" y="28" width="90" height="54" fill="var(--chart-4)" fill-opacity="0.2" stroke="var(--fg)" stroke-width="2"/>
+            <line x1="45" y1="28" x2="45" y2="82" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <text x="45" y="98" fill="var(--muted)" font-size="11" text-anchor="middle">Flat 90×60×6</text>
+            <!-- Side profile bent 30 deg -->
+            <path d="M 145,50 L 190,50 L 230,73" fill="none" stroke="var(--chart-4)" stroke-width="7" stroke-linecap="round"/>
+            <text x="188" y="98" fill="var(--muted)" font-size="11" text-anchor="middle">Bent 30° — backs B1 tension weld</text>
+          </g>
+        </svg>`;
+    }
+
+    document.getElementById('sheetNotes').innerHTML = SHEET_META[key].notes.map(n => `
+      <div class="subcard">
+        <h3>${n.h}</h3>
+        <p class="muted">${n.p}</p>
+      </div>
+    `).join('');
+  }
+
+  document.querySelectorAll('.subtab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.sheet = btn.dataset.sheet;
+      document.querySelectorAll('.subtab-btn').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      renderBlueprint();
+    });
+  });
+
+  // =========================================================================
+  // TAB 3: EXACT 3D-DEVELOPED FITMENT CALCULATOR
+  // =========================================================================
+  function numVal(id, fb) {
+    const raw = document.getElementById(id).value;
+    const v = Number(raw);
+    return (raw === '' || Number.isNaN(v)) ? fb : v;
+  }
+
+  function recalc() {
+    const frontPitch = numVal('in-frontPitch', 460);
+    const frontZ = numVal('in-frontZ', 95);
+    const L1 = numVal('in-L1', 430);
+    const L2 = numVal('in-L2', 540);
+    const L3 = numVal('in-L3', 470);
+    const dd = numVal('in-diffDrop', 25);
+    const xm2Depth = numVal('in-xm2Depth', 65);
+    const tail = numVal('in-tail', 265);
+    const thk = numVal('in-thk', 4);
+
+    // Plate 1 exact 3D development (25° ramp, 0° front pad 30mm aft of bolt, 25mm fore, 25mm aft of XM1)
+    const p1RampFlat = frontZ / Math.sin(25 * Math.PI / 180);
+    const p1RampHoriz = p1RampFlat * Math.cos(25 * Math.PI / 180);
+    const p1BellyHoriz = L1 - 30 - p1RampHoriz;
+    const p1TotalFlat = Math.round(25 + 30 + p1RampFlat + Math.max(40, p1BellyHoriz) + 25);
+
+    // Plate 2 exact 3D development (30° steep drop to 40x40x4 SHS when dd > 0; flat when dd == 0)
+    const beamH = dd === 0 ? 0 : 40;
+    const p2StepFlat = beamH > 0 ? (beamH / Math.sin(30 * Math.PI / 180)) : 0;
+    const p2StepHoriz = p2StepFlat * Math.cos(30 * Math.PI / 180);
+    const p2FlatBelly = L2 - 35 - p2StepHoriz;
+    const p2TotalFlat = Math.round(25 + 35 + p2StepFlat + p2FlatBelly + 30);
+    const p2FullDropS = (L1 + 35 + p2StepHoriz).toFixed(1);
+    const gap = dd === 0 ? 15 : (15 + beamH - dd - thk);
+
+    // Plate 3 exact 3D development (climbs beamH over L3 - 90 mm)
+    const p3SlopeHoriz = Math.max(200, L3 - 90);
+    const p3SlopeFlat = Math.hypot(p3SlopeHoriz, beamH);
+    const p3SlopeDeg = (Math.atan2(beamH, p3SlopeHoriz) * 180 / Math.PI).toFixed(1);
+    const p3TotalFlat = Math.round(30 + 45 + p3SlopeFlat + 45 + tail);
+
+    const nestUsed = p1TotalFlat + 20 + p2TotalFlat + 20 + p3TotalFlat;
+    const fits2m = nestUsed <= 2000;
+    const thruBoltLen = Math.ceil((xm2Depth + beamH + thk * 2 + 28) / 5) * 5;
+    const sleeveLen = xm2Depth; // FLUSH to box height (Fixes M5!)
+
+    const warns = [];
+    if (frontPitch < 452 || frontPitch > 475) warns.push(`Front pitch ${frontPitch} mm differs from standard 2005–2009 Spanish 460 mm pattern — adjust Plate 1 front slots to ±${Math.round(frontPitch/2)} mm.`);
+    if (p1BellyHoriz < 60) warns.push(`Front rise ${frontZ} mm over L1=${L1} mm leaves short flat belly (${p1BellyHoriz.toFixed(0)} mm) — steepen ramp to 30°.`);
+    if (dd > 30) warns.push(`Diff drop ${dd} mm reduces air gap to ${gap} mm with 40 mm SHS — step up to 50×50×4 SHS XM2 beam.`);
+    if (gap < 15) warns.push(`R180A diff gap (${gap} mm) is below 15 mm minimum!`);
+    if (!fits2m) warns.push(`Nested length ${nestUsed} mm exceeds 2000 mm sheet by ${nestUsed - 2000} mm — trim TX15A tail or buy a 2500×1250 mm sheet.`);
+
+    document.getElementById('calcOutput').innerHTML = `
+      ${warns.length
+        ? `<div class="alert warn">${warns.map(w => `<div>⚠ ${w}</div>`).join('')}</div>`
+        : `<div class="alert ok">✓ True 3D bolt pitches, R180A clearance (${gap} mm), and single UK 2000×1000 mm sheet nesting (${nestUsed}/2000 mm) verified!</div>`}
+      <div class="grid-3 text-xs">
+        <div class="subcard">
+          <div class="muted">Plate 1 Developed Cut</div>
+          <div class="kpi-val mono">${p1TotalFlat} × 640 mm</div>
+          <div class="muted" style="margin-top:4px;">25° ramp: ${Math.round(p1RampFlat)} mm<br/>XM1 bolt @ Y = -${p1TotalFlat - 50} mm</div>
+        </div>
+        <div class="subcard">
+          <div class="muted">Plate 2 Developed Cut</div>
+          <div class="kpi-val mono">${p2TotalFlat} × 640 mm</div>
+          <div class="muted" style="margin-top:4px;">${beamH > 0 ? `30° step: ${Math.round(p2StepFlat)} mm (full drop @ S=${p2FullDropS})` : 'Flat plate (omit B1/B2!)'}<br/>XM2 bolt @ Y = -${p2TotalFlat - 55} mm</div>
+        </div>
+        <div class="subcard">
+          <div class="muted">Plate 3 Developed Cut</div>
+          <div class="kpi-val mono">${p3TotalFlat} × 620 mm</div>
+          <div class="muted" style="margin-top:4px;">XM2→XM3 climb: ${p3SlopeDeg}° UP<br/>XM3 bolt @ Y = -${p3TotalFlat - 30 - tail} mm</div>
+        </div>
+      </div>
+      <div class="subcard grid-4 text-xs">
+        <div><div class="muted">XM2 Drop Beam</div><strong>${beamH === 0 ? 'None (Bolt Direct)' : '40×40×4 SHS'}</strong></div>
+        <div><div class="muted">R180A Air Gap</div><strong class="mono" style="color:${gap>=15?'var(--success)':'var(--error)'}">${gap} mm</strong></div>
+        <div><div class="muted">2000 mm Nest</div><strong class="mono" style="color:${fits2m?'var(--success)':'var(--warning)'}">${nestUsed} / 2000 mm</strong></div>
+        <div><div class="muted">XM2 Thru-Bolt Kit</div><strong class="mono">M10×${thruBoltLen} + ${sleeveLen} mm sleeve (20×3 tube)</strong></div>
+      </div>
+    `;
+  }
+
+  ['in-frontPitch','in-frontZ','in-L1','in-L2','in-L3','in-diffDrop','in-xm2Depth','in-tail','in-thk'].forEach(id =>
+    document.getElementById(id).addEventListener('input', recalc)
+  );
+  document.getElementById('btnResetCalc').addEventListener('click', () => {
+    const defs = { 'in-frontPitch':460,'in-frontZ':95,'in-L1':430,'in-L2':540,'in-L3':470,'in-diffDrop':25,'in-xm2Depth':65,'in-tail':265,'in-thk':4 };
+    Object.entries(defs).forEach(([k, v]) => document.getElementById(k).value = v);
+    recalc();
+  });
+
+  // =========================================================================
+  // TAB 4: WORKSHOP CHECKLIST (SANDBOX-SAFE LOCALSTORAGE)
+  // =========================================================================
+  const CHECKS = [
+    'Remove OEM 1.5 mm tin plates & inspect UK Spanish VSK chassis rails/crossmembers for rot before hanging 47 kg',
+    'Verify front pitch (460 mm) & plan primary front mount into steel bull-bar lower cradle / M12×1.25 chassis rails',
+    'Inspect XM2 mount type (captive nuts / thru-holes / bottom-only / 4 chassis end bolts) & verify front propshaft CV clearance above XM2',
+    'Verify XM3 flat landing zones (±220 mm) outside rubber gearbox mount & check 2007–2009 RH Euro 4 DPF sensor/pipe routing',
+    'Mock up all 3 plates in cardboard; verify ≥15 mm gap to dropped R180A diff & mark exact YD25 / R180A / 6MT / TX15A drain plugs',
+    'Fabricate 40×40×4 SHS XM2 drop beam with internal M10 nut-strip (ZERO top-flange holes!) & 6 mm gusseted L-brackets',
+    'Cut steel blanks, chamfer outer corners 8 mm, widen 25–35° kerfs to 2.5–3.0 mm (90° tail rails to 3.5 mm), cold-form 6° bends',
+    'Grind 60° V-prep on Plate 2 B1 downward bend, weld BOTH sides, flap-disc underside smooth, weld 2× 60×6 top backing straps',
+    'Backstep MIG-weld outboard spine ribs (P1 ±100, P2 ±235, P3 -255/+145 pie-cut 6°) & 7× open-rear 12×12 solid-bar U-guards',
+    'Test-fit Plate 1→3 independently via keyhole slots; verify full-lock RH steering rack boot & RH exhaust air gap (≥25 mm)',
+    'Degrease, strip mill scale, apply 2× coats 2K zinc-phosphate epoxy primer + 2× satin chassis black (no brittle powder coat)',
+    'Install with anti-seize & heavy Ø25/Ø30 washers; torque lubricated M8 to 18–20 Nm max, M10 to 36–40 Nm, M12 to 65–70 Nm'
+  ];
+  let saved = [];
+  try { saved = JSON.parse(safeGet('r51_rev2_checks', '[]')); } catch { saved = []; }
+  const chkEl = document.getElementById('checklist');
+  function renderChecks() {
+    chkEl.innerHTML = CHECKS.map((t, i) => `
+      <label class="check-row"><input type="checkbox" data-i="${i}" ${saved.includes(i) ? 'checked' : ''} /><span>${t}</span></label>
+    `).join('');
+    document.getElementById('chkProgress').textContent = `${saved.length} / ${CHECKS.length}`;
+    chkEl.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
+      const idx = Number(inp.dataset.i);
+      const pos = saved.indexOf(idx);
+      if (inp.checked && pos === -1) saved.push(idx);
+      if (!inp.checked && pos !== -1) saved.splice(pos, 1);
+      safeSet('r51_rev2_checks', JSON.stringify(saved));
+      document.getElementById('chkProgress').textContent = `${saved.length} / ${CHECKS.length}`;
+    }));
+  }
+
+  window.addEventListener('resize', () => { if (state.tab === 'view3d') { resizeCanvas(); draw3D(); } });
+  updateKPIs(); resizeCanvas(); draw3D(); renderBlueprint(); recalc(); renderChecks();
+})();
+</script>
+</body>
+</html>
